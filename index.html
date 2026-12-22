@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sneaker Rotation v13 (78 Pairs)</title>
+  <title>Sneaker Rotation v14 (78 Pairs)</title>
   <style>
     :root {
       --bg: #09090b;
@@ -52,7 +52,36 @@
       font-size: 13px;
       outline: none;
     }
-    input[type="search"] { min-width: 220px; }
+    .search-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    input[type="search"] {
+      min-width: 220px;
+      padding-right: 30px;
+    }
+    input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--subtle);
+      font-size: 15px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      display: none;
+      border-radius: 4px;
+    }
+    .search-clear:hover { color: var(--text); background: #1c1c22; }
+    .search-clear.visible { display: inline-flex; align-items: center; justify-content: center; }
     input[type="search"]::placeholder { color: var(--subtle); }
     .grid {
       display: grid;
@@ -70,7 +99,7 @@
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: #3a3a44; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .thumb {
       aspect-ratio: 4 / 3;
       display: flex;
@@ -183,16 +212,19 @@
     .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
 
   </style>
-<script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797978459982&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBmYzViOWE4MDQ5YjA4Mjg0MDAwNjYzNDEwZDEzMmM1NTAwNjIxZmJhYjQyZmI1ZTESCxIHEOHAmdTyARgB%26filename%3Dindex-v13.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797978459982&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797969462292&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBiMWZjN2RmMWRiMjMyMGMzMDAwNjYzM2Y5ODM2MTRkOTAyZjBjYzZiNDMyMDg1ZDkSCxIHEOHAmdTyARgB%26filename%3Dindex-v5.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797969462292&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script></head>
+<script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797978459982&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5M2YwYmZlN2ZmOGVmMTgxMDAwNjYzNDEzMmNjOWVlNzA0NTE1ZjIyY2YzYzg4YjESCxIHEOHAmdTyARgB%26filename%3Dindex-v14.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797978459982&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797969462292&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBiMWZjN2RmMWRiMjMyMGMzMDAwNjYzM2Y5ODM2MTRkOTAyZjBjYzZiNDMyMDg1ZDkSCxIHEOHAmdTyARgB%26filename%3Dindex-v5.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797969462292&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script></head>
 <body>
   <header>
     <div class="title-group">
-      <h1>Sneaker Rotation v13</h1>
+      <h1>Sneaker Rotation v14</h1>
       <div id="count" class="count"></div>
       <div id="total" class="total"></div>
     </div>
     <div class="controls">
-      <input id="search" type="search" placeholder="Search model, colorway, SKU..." autocomplete="off" />
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search model, colorway, SKU..." autocomplete="off" />
+        <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" title="Clear search">&times;</button>
+      </div>
       <select id="brand" aria-label="Filter by brand">
         <option value="all">All Brands</option>
       </select>
@@ -246,6 +278,7 @@
     const count = document.getElementById("count");
     const totalEl = document.getElementById("total");
     const searchInput = document.getElementById("search");
+    const searchClear = document.getElementById("search-clear");
     const brandSelect = document.getElementById("brand");
     const sortSelect = document.getElementById("sort");
     const lightbox = document.getElementById("lightbox");
@@ -368,7 +401,12 @@
       if (e.key === "Escape") closeLightbox();
     });
 
+    function syncSearchClear() {
+      searchClear.classList.toggle("visible", searchInput.value.length > 0);
+    }
+
     function render() {
+      syncSearchClear();
       const q = searchInput.value.trim().toLowerCase();
       const selectedBrand = brandSelect.value;
       const sortMode = sortSelect.value;
@@ -444,6 +482,12 @@
     }
 
     searchInput.addEventListener("input", render);
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      syncSearchClear();
+      render();
+      searchInput.focus();
+    });
     brandSelect.addEventListener("change", render);
     sortSelect.addEventListener("change", render);
 
