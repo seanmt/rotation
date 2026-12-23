@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sean MT - Sneaker Rotation</title>
- <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/apple-touch-icon.png" />
@@ -150,6 +150,16 @@
       padding: 4px 9px;
       line-height: 1.2;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .price-pill:hover {
+      color: #09090b;
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
     .colorway { font-size: 12px; color: var(--muted); line-height: 1.35; }
     .meta { font-size: 11px; color: var(--subtle); letter-spacing: 0.04em; margin-top: auto; }
@@ -400,6 +410,82 @@
     }
     .pin-shake { animation: pin-shake 0.24s ease; }
 
+
+    .stats-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stats-bar.open { display: flex; }
+    .stats-bar strong { color: var(--text); font-weight: 600; }
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .chip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .chip:hover { color: var(--text); border-color: #3a3a44; }
+    .chip.active {
+      color: #09090b;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 11px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .lock-btn:hover { color: var(--text); border-color: #3a3a44; }
+    .icon-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 6px;
+      color: #ffffff;
+      opacity: 0.92;
+      transition: opacity 0.15s ease;
+    }
+    .icon-lock-btn:hover {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      opacity: 1;
+    }
+    .lb-nav {
+      display: inline-flex;
+      gap: 6px;
+      margin-right: 6px;
+    }
+    .lb-nav button {
+      padding: 8px 11px;
+      font-size: 12px;
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -415,7 +501,7 @@
         </span>
       </a>
       <span class="brand-sep" aria-hidden="true">&mdash;</span>
-      <h1>Sneaker Rotation <span class="version-pill">V21</span></h1>
+      <h1>Sneaker Rotation <span class="version-pill">V22</span></h1>
       <div id="count" class="count"></div>
       <div id="total" class="total"></div>
     </div>
@@ -437,8 +523,26 @@
         <option value="alpha-asc">Alpha A–Z</option>
         <option value="alpha-desc">Alpha Z–A</option>
       </select>
+      <button id="stats-toggle" class="lock-btn" type="button" aria-expanded="false" aria-controls="stats-bar">Stats</button>
+      <button id="lock-btn" class="icon-lock-btn" type="button" title="Lock rotation" aria-label="Lock rotation">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </button>
     </div>
   </header>
+
+  <section id="stats-bar" class="stats-bar" aria-label="Collection statistics"></section>
+  <div id="chip-bar" class="chip-bar" role="group" aria-label="Quick filters">
+    <button class="chip active" type="button" data-filter="all">All</button>
+    <button class="chip" type="button" data-filter="nickname">Nicknamed</button>
+    <button class="chip" type="button" data-filter="am1">Air Max 1</button>
+    <button class="chip" type="button" data-filter="am180">Air Max 180</button>
+    <button class="chip" type="button" data-filter="am90">Air Max 90</button>
+    <button class="chip" type="button" data-filter="aj1">Jordan 1</button>
+    <button class="chip" type="button" data-filter="aj4">Jordan 4</button>
+  </div>
 
   <main id="grid" class="grid"></main>
   </div>
@@ -452,7 +556,7 @@
           </span>
         </span>
       </div>
-      <div class="pin-heading">Sneaker Rotation <span class="version-pill">V21</span></div>
+      <div class="pin-heading">Sneaker Rotation <span class="version-pill">V22</span></div>
       <div class="pin-sub">Enter 4-digit PIN to unlock</div>
       <div class="pin-inputs">
         <input type="password" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="one-time-code" required />
@@ -471,12 +575,16 @@
       <div class="lightbox-img"><img id="lb-img" src="" alt="" /></div>
       <div class="name-row">
         <div id="lb-name" class="name"></div>
-        <div id="lb-price" class="price-pill"></div>
+        <a id="lb-price" class="price-pill" href="#" target="_blank" rel="noopener noreferrer" title="View on StockX"></a>
       </div>
       <div id="lb-colorway" class="colorway"></div>
       <div id="lb-meta" class="meta"></div>
       <div class="lightbox-actions">
         <span id="lb-nickname" class="nickname-tag" style="display:none;align-self:center;margin-right:auto;" title="Nickname"></span>
+        <div class="lb-nav">
+          <button id="lb-prev" type="button" title="Previous pair (Left arrow)">&larr;</button>
+          <button id="lb-next" type="button" title="Next pair (Right arrow)">&rarr;</button>
+        </div>
         <button id="lb-copy-sku" class="copy-btn" type="button" title="Copy product code to clipboard"></button>
         <a id="lb-stockx" class="btn" href="#" target="_blank" rel="noopener noreferrer">Open StockX</a>
         <button id="lb-close" type="button">Close</button>
@@ -515,6 +623,15 @@
     const lbCopySku = document.getElementById("lb-copy-sku");
     const lbNickname = document.getElementById("lb-nickname");
     const lbClose = document.getElementById("lb-close");
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+    const statsBar = document.getElementById("stats-bar");
+    const statsToggle = document.getElementById("stats-toggle");
+    const lockBtn = document.getElementById("lock-btn");
+    const chipBar = document.getElementById("chip-bar");
+    let activeChip = "all";
+    let currentFiltered = [];
+    let currentLightboxIndex = -1;
     let currentSku = "";
     let copyTimer = null;
 
@@ -550,7 +667,8 @@
       return `$${Number(val).toLocaleString()}`;
     }
 
-    function openLightbox(shoe) {
+    function openLightbox(shoe, idx = -1) {
+      currentLightboxIndex = idx;
       const src = shoe.img || PLACEHOLDER_SVG;
       lbImg.onerror = () => { lbImg.src = PLACEHOLDER_SVG; };
       lbImg.src = src;
@@ -579,8 +697,10 @@
       }
       if (shoe.marketValueCad != null) {
         lbPrice.textContent = formatPrice(shoe.marketValueCad);
-        lbPrice.style.display = "inline-block";
+        lbPrice.href = stockxHref;
+        lbPrice.style.display = "inline-flex";
       } else {
+        lbPrice.removeAttribute("href");
         lbPrice.style.display = "none";
       }
       lbColorway.textContent = shoe.colorway;
@@ -588,11 +708,22 @@
       const relText = shoe.releaseDate ? ` · Released ${shoe.releaseDate}` : "";
       const nickText = shoe.nickname ? ` · ${String(shoe.nickname).trim().toUpperCase()}` : "";
       lbMeta.textContent = `${[shoe.brand, shoe.sku, shoe.size].filter(Boolean).join(" · ")}${nickText}${retText}${relText}`;
+      lbPrev.disabled = currentLightboxIndex <= 0;
+      lbNext.disabled = currentLightboxIndex < 0 || currentLightboxIndex >= currentFiltered.length - 1;
       lightbox.classList.add("open");
+    }
+
+    function stepLightbox(delta) {
+      if (!lightbox.classList.contains("open")) return;
+      const nextIdx = currentLightboxIndex + delta;
+      if (nextIdx >= 0 && nextIdx < currentFiltered.length) {
+        openLightbox(currentFiltered[nextIdx], nextIdx);
+      }
     }
 
     function closeLightbox() {
       lightbox.classList.remove("open");
+      currentLightboxIndex = -1;
       lbImg.src = "";
     }
 
@@ -633,8 +764,13 @@
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
       if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
     });
+    lbPrev.addEventListener("click", () => stepLightbox(-1));
+    lbNext.addEventListener("click", () => stepLightbox(1));
     document.addEventListener("contextmenu", (e) => {
       e.preventDefault();
     });
@@ -643,8 +779,130 @@
       searchClear.classList.toggle("visible", searchInput.value.length > 0);
     }
 
+    function syncUrlParams() {
+      const params = new URLSearchParams();
+      const qVal = searchInput.value.trim();
+      if (qVal) params.set("q", qVal);
+      if (brandSelect.value && brandSelect.value !== "all") params.set("brand", brandSelect.value);
+      if (sortSelect.value && sortSelect.value !== "val-desc") params.set("sort", sortSelect.value);
+      if (activeChip && activeChip !== "all") params.set("chip", activeChip);
+      const next = params.toString();
+      const newUrl = next ? `${location.pathname}?${next}` : location.pathname;
+      history.replaceState(null, "", newUrl);
+    }
+
+    function loadUrlParams() {
+      const params = new URLSearchParams(location.search);
+      const qParam = params.get("q");
+      const brandParam = params.get("brand");
+      const sortParam = params.get("sort");
+      const chipParam = params.get("chip");
+      if (qParam) searchInput.value = qParam;
+      if (brandParam && [...brandSelect.options].some((o) => o.value === brandParam)) {
+        brandSelect.value = brandParam;
+      }
+      if (sortParam && [...sortSelect.options].some((o) => o.value === sortParam)) {
+        sortSelect.value = sortParam;
+      }
+      if (chipParam) {
+        const chipEl = chipBar.querySelector(`[data-filter="${chipParam}"]`);
+        if (chipEl) {
+          activeChip = chipParam;
+          chipBar.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chipEl));
+        }
+      }
+    }
+
+    function matchesChip(shoe) {
+      const nameLower = (shoe.name || "").toLowerCase();
+      switch (activeChip) {
+        case "nickname": return Boolean(shoe.nickname && String(shoe.nickname).trim());
+        case "am1": return /\bair max 1\b(?!\s*80)/.test(nameLower);
+        case "am180": return /\bair (?:max )?180\b/.test(nameLower);
+        case "am90": return /\bair max 90\b/.test(nameLower);
+        case "aj1": return /\bjordan 1\b/.test(nameLower);
+        case "aj4": return /\bjordan 4\b/.test(nameLower);
+        default: return true;
+      }
+    }
+
+    function getSilhouetteLabel(name) {
+      const n = String(name || "").toLowerCase();
+      if (/\bair max 1\b(?!\s*80)/.test(n)) return "Air Max 1";
+      if (/\bair (?:max )?180\b/.test(n)) return "Air Max 180";
+      if (/\bair max 90\b/.test(n)) return "Air Max 90";
+      if (/\bair max 95\b/.test(n)) return "Air Max 95";
+      if (/\bair max 97\b/.test(n)) return "Air Max 97";
+      if (/\bjordan 1\b/.test(n)) return "Jordan 1";
+      if (/\bjordan 3\b/.test(n)) return "Jordan 3";
+      if (/\bjordan 4\b/.test(n)) return "Jordan 4";
+      if (/\bair force 1\b/.test(n)) return "Air Force 1";
+      if (/\bultra boost\b/.test(n)) return "Ultra Boost";
+      if (/\b99[07]\b/.test(n)) return "99x";
+      return String(name || "Other").trim();
+    }
+
+    function renderStats(filtered) {
+      const vals = filtered.map((s) => s.marketValueCad).filter((v) => v != null).sort((a, b) => a - b);
+      const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+      const mid = vals.length
+        ? (vals.length % 2 ? vals[Math.floor(vals.length / 2)] : Math.round((vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2))
+        : 0;
+
+      const brandCounts = {};
+      const sizeCounts = {};
+      const silhouetteCounts = {};
+      let nickCount = 0;
+      const dates = [];
+
+      for (const s of filtered) {
+        const b = s.brand || "Other";
+        brandCounts[b] = (brandCounts[b] || 0) + 1;
+
+        if (s.size) {
+          const sz = String(s.size).trim();
+          sizeCounts[sz] = (sizeCounts[sz] || 0) + 1;
+        }
+        if (s.nickname && String(s.nickname).trim()) nickCount++;
+
+        const sil = getSilhouetteLabel(s.name);
+        silhouetteCounts[sil] = (silhouetteCounts[sil] || 0) + 1;
+
+        if (s.releaseDate) dates.push(String(s.releaseDate));
+      }
+
+      dates.sort();
+      const brandSummary = Object.entries(brandCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join(" · ");
+      const nickPct = filtered.length ? Math.round((nickCount / filtered.length) * 100) : 0;
+      const topSilhouette = Object.entries(silhouetteCounts).sort((a, b) => b[1] - a[1])[0];
+      const topSilText = topSilhouette ? `${topSilhouette[0]} (${topSilhouette[1]})` : "—";
+
+      const spanText = dates.length
+        ? (dates[0].slice(0, 4) === dates[dates.length - 1].slice(0, 4)
+            ? dates[0].slice(0, 4)
+            : `${dates[0].slice(0, 4)}–${dates[dates.length - 1].slice(0, 4)}`)
+        : "—";
+
+      const sizeSummary = Object.entries(sizeCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(" · ");
+
+      statsBar.innerHTML = `
+        <span>Avg MV: <strong>$${avg.toLocaleString()}</strong></span>
+        <span>Median MV: <strong>$${mid.toLocaleString()}</strong></span>
+        <span>Brands: <strong>${escapeHtml(brandSummary || "None")}</strong></span>
+        <span>Nicknamed: <strong>${nickCount} (${nickPct}%)</strong></span>
+        <span>Top Line: <strong>${escapeHtml(topSilText)}</strong></span>
+        <span>Span: <strong>${escapeHtml(spanText)}</strong></span>
+        <span>Sizes: <strong>${escapeHtml(sizeSummary || "—")}</strong></span>
+      `;
+    }
+
     function render() {
       syncSearchClear();
+      syncUrlParams();
       const q = searchInput.value.trim().toLowerCase();
       const selectedBrand = brandSelect.value;
       const sortMode = sortSelect.value;
@@ -716,7 +974,7 @@
 
       let filtered = SHOES.filter((shoe) => {
         const matchesBrand = selectedBrand === "all" || shoe.brand === selectedBrand;
-        if (!matchesBrand) return false;
+        if (!matchesBrand || !matchesChip(shoe)) return false;
         if (!q) return true;
         const haystack = [shoe.brand, shoe.sku, shoe.name, shoe.nickname, shoe.colorway, shoe.size, shoe.releaseDate]
           .filter(Boolean)
@@ -755,6 +1013,8 @@
         filtered = [...filtered].sort((a, b) => (a.releaseDate || "9999-99-99").localeCompare(b.releaseDate || "9999-99-99"));
       }
 
+      currentFiltered = filtered;
+      renderStats(filtered);
       const sumCad = filtered.reduce((acc, s) => acc + (s.marketValueCad ?? 0), 0);
       count.textContent = `${filtered.length} of ${SHOES.length} pairs`;
       totalEl.textContent = `Est. MV: $${sumCad.toLocaleString()}`;
@@ -772,7 +1032,7 @@
         const stockxHref = getStockxLink(shoe);
         const titleHtml = `<a href="${escapeHtml(stockxHref)}" target="_blank" rel="noopener noreferrer" title="Search or open on StockX">${escapeHtml(shoe.name)}</a>`;
         const priceBadge = shoe.marketValueCad != null
-          ? `<div class="price-pill">${escapeHtml(formatPrice(shoe.marketValueCad))}</div>`
+          ? `<a class="price-pill" href="${escapeHtml(stockxHref)}" target="_blank" rel="noopener noreferrer" title="View on StockX">${escapeHtml(formatPrice(shoe.marketValueCad))}</a>`
           : "";
         const nickText = shoe.nickname ? String(shoe.nickname).trim().toUpperCase() : "";
         const nickBadge = nickText
@@ -796,13 +1056,13 @@
           ${releaseLine}
           ${hintLine}
         `;
-        const linkEl = card.querySelector(".name a");
-        if (linkEl) {
-          linkEl.addEventListener("click", (e) => e.stopPropagation());
-        }
+        card.querySelectorAll(".name a, .price-pill").forEach((el) => {
+          el.addEventListener("click", (e) => e.stopPropagation());
+        });
         const imgEl = card.querySelector("img");
         imgEl.addEventListener("error", () => { imgEl.src = PLACEHOLDER_SVG; }, { once: true });
-        card.addEventListener("click", () => openLightbox(shoe));
+        const cardIdx = currentFiltered.indexOf(shoe);
+        card.addEventListener("click", () => openLightbox(shoe, cardIdx));
         grid.appendChild(card);
       }
     }
@@ -886,10 +1146,35 @@
       }
     });
 
+    chipBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeChip = btn.dataset.filter || "all";
+      chipBar.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      render();
+    });
+
+    statsToggle.addEventListener("click", () => {
+      const isOpen = statsBar.classList.toggle("open");
+      statsToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    lockBtn.addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      closeLightbox();
+      appShell.classList.add("app-locked");
+      pinGate.classList.remove("hidden");
+      pinBoxes.forEach((i) => (i.value = ""));
+      pinBoxes[0].focus();
+    });
+
     if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      initBrands();
+      loadUrlParams();
       unlockRotation();
     } else {
       initBrands();
+      loadUrlParams();
       render();
       rotationInitialized = true;
       pinBoxes[0].focus();
