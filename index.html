@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sean MT - Sneaker Rotation</title>
-  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAxN2IyZDE0OTRhZmEyYmVlMDAwNjYzNDM0MTk1ZThkZDA0NTE1MTZjZTUyNTRkOGUSCxIHEOHAmdTyARgB%26filename%3Dindex-v17.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
+  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5ODdlZmNiNTE1OGE2ODdjMDAwNjYzNDM1MmFjZDdiODA2NzkxZjliNTAyNjU1MjkSCxIHEOHAmdTyARgB%26filename%3Dindex-v18.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/apple-touch-icon.png" />
@@ -289,7 +289,7 @@
         </span>
       </a>
       <span class="brand-sep" aria-hidden="true">&mdash;</span>
-      <h1>Sneaker Rotation <span class="version-pill">V17</span></h1>
+      <h1>Sneaker Rotation <span class="version-pill">V18</span></h1>
       <div id="count" class="count"></div>
       <div id="total" class="total"></div>
     </div>
@@ -513,7 +513,7 @@
 
       const sumCad = filtered.reduce((acc, s) => acc + (s.marketValueCad ?? 0), 0);
       count.textContent = `${filtered.length} of ${SHOES.length} pairs`;
-      totalEl.textContent = `Total: $${sumCad.toLocaleString()}`;
+      totalEl.textContent = `Est. MV: $${sumCad.toLocaleString()}`;
       grid.innerHTML = "";
 
       if (!filtered.length) {
