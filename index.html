@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sean MT - Sneaker Rotation</title>
-  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5ZWY0MDgyMmVmNjliMmY4MDAwNjYzNDNmMmQzNTQ3MDA5MTRmOTVjYmEwMmRkY2YSCxIHEOHAmdTyARgB%26filename%3Dindex-v18-ko-bred-edit.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
+  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA2M2YwNjE2MjA2NmVmMjllMDAwNjYzNDQzZmQ4ZDFjNDAyZjBmMWEzMDQyMTNlOWMSCxIHEOHAmdTyARgB%26filename%3Dindex-v19-fuzzy-hints-clean.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1797989255854&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/apple-touch-icon.png" />
@@ -154,6 +154,16 @@
     .colorway { font-size: 12px; color: var(--muted); line-height: 1.35; }
     .meta { font-size: 11px; color: var(--subtle); letter-spacing: 0.04em; margin-top: auto; }
     .release { font-size: 11px; color: var(--subtle); letter-spacing: 0.03em; }
+    .match-hint {
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      border-radius: 6px;
+      padding: 3px 8px;
+      line-height: 1.3;
+      width: fit-content;
+    }
     .empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -289,13 +299,13 @@
         </span>
       </a>
       <span class="brand-sep" aria-hidden="true">&mdash;</span>
-      <h1>Sneaker Rotation <span class="version-pill">V18</span></h1>
+      <h1>Sneaker Rotation <span class="version-pill">V19</span></h1>
       <div id="count" class="count"></div>
       <div id="total" class="total"></div>
     </div>
     <div class="controls">
       <div class="search-wrap">
-        <input id="search" type="search" placeholder="Search model, colorway, SKU..." autocomplete="off" />
+        <input id="search" type="search" placeholder="Search model, colourway, SKU..." autocomplete="off" />
         <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" title="Clear search">&times;</button>
       </div>
       <select id="brand" aria-label="Filter by brand">
@@ -485,13 +495,90 @@
       const selectedBrand = brandSelect.value;
       const sortMode = sortSelect.value;
 
+      const SYNONYMS = {
+        pink: ["rose", "fuchsia", "crimson", "peony", "coral", "salmon", "berry", "magenta", "rust"],
+        red: ["crimson", "infrared", "varsity", "bred", "solar", "radiant", "rust", "cherry", "maroon"],
+        blue: ["royal", "cobalt", "navy", "obsidian", "ultramarine", "cyan", "teal", "turquoise", "fury", "powder", "psychic", "gale"],
+        green: ["cactus", "pear", "gorge", "volt", "citron", "mint", "olive", "pine", "lime"],
+        grey: ["gray", "platinum", "cement", "smoke", "iron", "graphite", "ash", "slate", "fog", "neutral", "silver"],
+        white: ["sail", "phantom", "alabaster", "ivory", "chalk", "cream", "cloud", "summit"],
+        black: ["anthracite", "charcoal", "obsidian", "ink", "onyx", "noir"],
+        tan: ["khaki", "linen", "flax", "wheat", "sand", "beige", "oat", "string", "straw", "gum", "mocha"],
+        purple: ["violet", "plum", "lavender", "grape", "iris", "lilac", "orchid"],
+        yellow: ["volt", "citron", "gold", "pollen", "lemon", "lemonade", "canary", "ochre"],
+        orange: ["safety", "starfish", "tangerine", "apricot", "amber", "rust", "solar"],
+        brown: ["mocha", "chocolate", "espresso", "cocoa", "baroque", "chestnut", "bark", "gum"],
+        og: ["original", "retro", "classic"],
+        miusa: ["made in usa", "usa"],
+        mij: ["made in japan", "japan"],
+        miuk: ["made in uk", "uk", "england"]
+      };
+
+      function expandQueryTokens(query) {
+        const rawTokens = query.split(/\s+/).filter(Boolean);
+        return rawTokens.map((tok) => {
+          const expanded = new Set([tok]);
+          for (const [key, vals] of Object.entries(SYNONYMS)) {
+            if (key === tok || key.startsWith(tok) || vals.some((v) => v === tok || v.startsWith(tok))) {
+              expanded.add(key);
+              vals.forEach((v) => expanded.add(v));
+            }
+          }
+          return [...expanded];
+        });
+      }
+
+      function isSubsequence(needle, haystack) {
+        if (needle.length < 3) return false;
+        let i = 0;
+        for (let j = 0; j < haystack.length && i < needle.length; j++) {
+          if (haystack[j] === needle[i]) i++;
+        }
+        return i === needle.length;
+      }
+
+      function matchTokenGroup(tokenGroup, haystack, words) {
+        const [rawTok, ...synVals] = tokenGroup;
+        if (haystack.includes(rawTok)) {
+          return { matched: true, hint: null };
+        }
+        if (rawTok.length >= 4) {
+          const fuzzyWord = words.find((w) => Math.abs(w.length - rawTok.length) <= 2 && isSubsequence(rawTok, w));
+          if (fuzzyWord) {
+            return { matched: true, hint: `fuzzy ~ ${fuzzyWord}` };
+          }
+        }
+        for (const syn of synVals) {
+          if (haystack.includes(syn)) {
+            return { matched: true, hint: `${rawTok} → ${syn}` };
+          }
+        }
+        return { matched: false, hint: null };
+      }
+
+      const tokenGroups = q ? expandQueryTokens(q) : [];
+      const matchHints = new Map();
+
       let filtered = SHOES.filter((shoe) => {
         const matchesBrand = selectedBrand === "all" || shoe.brand === selectedBrand;
+        if (!matchesBrand) return false;
+        if (!q) return true;
         const haystack = [shoe.brand, shoe.sku, shoe.name, shoe.colorway, shoe.size, shoe.releaseDate]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-        return matchesBrand && (!q || haystack.includes(q));
+        const words = haystack.split(/[^a-z0-9]+/).filter(Boolean);
+        const hints = [];
+        const ok = tokenGroups.every((group) => {
+          const res = matchTokenGroup(group, haystack, words);
+          if (!res.matched) return false;
+          if (res.hint) hints.push(res.hint);
+          return true;
+        });
+        if (ok && hints.length) {
+          matchHints.set(shoe, hints);
+        }
+        return ok;
       });
 
       if (sortMode === "val-desc") {
@@ -534,6 +621,10 @@
         const releaseLine = shoe.releaseDate
           ? `<div class="release">Released ${escapeHtml(shoe.releaseDate)}</div>`
           : "";
+        const hints = matchHints.get(shoe);
+        const hintLine = hints && hints.length
+          ? `<div class="match-hint">Matched via ${escapeHtml(hints.join(" · "))}</div>`
+          : "";
         card.innerHTML = `
           <div class="thumb"><img src="${escapeHtml(src)}" alt="${escapeHtml(shoe.name)} — ${escapeHtml(shoe.colorway)}"></div>
           <div class="name-row">
@@ -543,6 +634,7 @@
           <div class="colorway">${escapeHtml(shoe.colorway)}</div>
           <div class="meta">${escapeHtml([shoe.brand, shoe.sku, shoe.size].filter(Boolean).join(" · "))}</div>
           ${releaseLine}
+          ${hintLine}
         `;
         const linkEl = card.querySelector(".name a");
         if (linkEl) {
