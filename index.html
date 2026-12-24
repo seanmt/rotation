@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sean MT - Sneaker Rotation</title>
-  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798132413117&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAxMWY4ZGUyNjQzZTIzNGZmMDAwNjYzNjUxOGYzZTFmMjAyZjBmMjBhN2IwZjA3ZGQSCxIHEOHAmdTyARgB%26filename%3Dindex-v24-proto11.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798132413117&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
+  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798136017929&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwMWFmMWZkNGNjODYyZWZmMDAwNjYzNjVjMGQyZGQ3NDAyZjBmMmQ1NjYzNzI2NDUSCxIHEOHAmdTyARgB%26filename%3Dindex-v24-proto11.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798136017929&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/apple-touch-icon.png" />
@@ -767,8 +767,14 @@
       padding: 8px 11px;
       font-size: 12px;
       color: var(--muted);
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .lock-btn:hover { color: var(--text); border-color: #3a3a44; }
+    .lock-btn.active {
+      color: var(--accent);
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+    }
     .icon-lock-btn {
       display: inline-flex;
       align-items: center;
@@ -779,12 +785,12 @@
       padding: 6px;
       color: #ffffff;
       opacity: 0.92;
-      transition: opacity 0.15s ease;
+      transition: color 0.15s ease, opacity 0.15s ease;
     }
     .icon-lock-btn:hover {
       background: transparent;
       border: none;
-      color: #ffffff;
+      color: var(--accent);
       opacity: 1;
     }
     .lb-nav {
@@ -903,7 +909,7 @@
       </select>
       <button id="stats-toggle" class="lock-btn" type="button" aria-expanded="false" aria-controls="stats-bar">Stats</button>
       <button id="lock-btn" class="icon-lock-btn" type="button" title="Lock rotation" aria-label="Lock rotation">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
@@ -1913,6 +1919,7 @@
 
     statsToggle.addEventListener("click", () => {
       const isOpen = statsBar.classList.toggle("open");
+      statsToggle.classList.toggle("active", isOpen);
       statsToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
