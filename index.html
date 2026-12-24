@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sean MT - Sneaker Rotation</title>
-  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798127018145&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA3ODI0NTAzNzRlMzNjMTVmMDAwNjYzNjM1ZmQxYTUxYzA0ODliNTM2NjgyYmI5OWMSCxIHEOHAmdTyARgB%26filename%3Dindex-v23-proto5.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798127018145&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
+  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798128818554&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBmYTc0ODJmMjM3ZDYzNDU5MDAwNjYzNjNhZGQ0NWYwNDAwNjIzNzk5ZTYyYzViMGUSCxIHEOHAmdTyARgB%26filename%3Dindex-v24-proto4.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798128818554&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/apple-touch-icon.png" />
@@ -24,18 +24,29 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 32px;
+      padding: 0 32px 76px;
       background: radial-gradient(circle at 50% -10%, #18181d 0%, var(--bg) 55%);
       color: var(--text);
       font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
       min-height: 100vh;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin: 0 -32px 18px;
+      padding: 16px 32px 22px;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       gap: 12px;
     }
     .title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -653,7 +664,8 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      margin-bottom: 18px;
+      margin: 0;
+      padding: 0;
     }
     .chip {
       background: var(--card);
@@ -708,6 +720,34 @@
       padding: 8px 11px;
       font-size: 12px;
     }
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 0;
+      padding: 12px 32px calc(12px + env(safe-area-inset-bottom, 0px));
+      font-size: 11px;
+      color: var(--subtle);
+      letter-spacing: 0.06em;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .site-footer a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .site-footer a:hover { color: var(--text); }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -715,6 +755,7 @@
 </head>
 <body id="top">
   <div id="app-shell" class="app-locked">
+    <div class="sticky-header">
     <header>
     <div class="title-group">
       <a href="#top" aria-label="Sean MT" class="seanmt-mark">
@@ -723,7 +764,7 @@
         </span>
       </a>
       <span class="brand-sep" aria-hidden="true">&mdash;</span>
-      <h1>Sneaker Rotation <span class="version-pill">V23</span></h1>
+      <h1>Sneaker Rotation <span class="version-pill">V24</span></h1>
       <div id="count" class="count"></div>
       <div id="total" class="total"></div>
     </div>
@@ -799,8 +840,13 @@
     <button class="chip" type="button" data-filter="aj1">Jordan 1</button>
     <button class="chip" type="button" data-filter="aj4">Jordan 4</button>
   </div>
+  </div>
 
   <main id="grid" class="grid"></main>
+  <footer class="site-footer">
+    <a href="https://seanmt.com" target="_blank" rel="noopener noreferrer">&copy; 2027 SEANMT.COM</a>
+    <span>Sneaker Rotation v24 proto4</span>
+  </footer>
   </div>
 
     <div id="pin-gate" class="pin-gate" role="dialog" aria-modal="true" aria-label="Enter 4-digit PIN">
@@ -812,7 +858,7 @@
           </span>
         </span>
       </div>
-      <div class="pin-heading">Sneaker Rotation <span class="version-pill">V23</span></div>
+      <div class="pin-heading">Sneaker Rotation <span class="version-pill">V24</span></div>
       <div class="pin-sub">Enter 4-digit PIN to unlock</div>
       <div class="pin-inputs">
         <input type="password" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="one-time-code" required />
