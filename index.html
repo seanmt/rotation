@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sean MT - Sneaker Rotation</title>
-  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798078227247&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhZTVlODZjZGQ1YjJkYzlkMDAwNjYzNTgwYjNlZDcwOTA4OGVhNDY3YWMyNTg5MGYSCxIHEOHAmdTyARgB%26filename%3Dindex-v22-prototype_10.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798078227247&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
+  <script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798081828455&amp;type=content-script&amp;dmn=contribution-rt.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution-rt.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhYTAwMWIyMzliMzg1ZTMwMDAwNjYzNTg4YmZkMTA0OTA1NTkxNGViMjcyMWM2YmISCxIHEOHAmdTyARgB%26filename%3Dindex-v22-proto11.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="861dd100214e4d34b19e6d938e4" src="//local.adguard.org?ts=1798081828455&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLXJ0LnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.2A1Cus1Ras-_gguj129PJA&amp;type=user-script"></script><link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/seanmt/rotation/refs/heads/main/assets/ico/apple-touch-icon.png" />
@@ -53,7 +53,7 @@
     }
     .count { font-size: 12px; color: var(--subtle); }
     .total { font-size: 12px; color: var(--accent); font-weight: 600; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     input[type="search"], select {
       background: var(--card);
       color: var(--text);
@@ -63,6 +63,170 @@
       font-size: 13px;
       outline: none;
     }
+
+                    .color-wheel-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+        .color-wheel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: conic-gradient(
+        from 0deg,
+        #ef4444,
+        #f97316,
+        #eab308,
+        #22c55e,
+        #06b6d4,
+        #3b82f6,
+        #a855f7,
+        #ec4899,
+        #ef4444
+      );
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+        .color-wheel-btn::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .color-wheel-btn:hover {
+      transform: translateY(-1px);
+      border-color: #52525b;
+    }
+    .color-wheel-btn.active {
+      border-color: var(--text);
+      box-shadow: 0 0 0 1.5px rgba(34, 197, 94, 0.45);
+    }
+        .color-quick-reset {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 9px;
+      margin-left: 2px;
+      flex-shrink: 0;
+      background: #16161b;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .color-quick-reset:hover {
+      color: var(--text);
+      border-color: #3a3a44;
+    }
+    .color-quick-reset.visible {
+      display: inline-flex;
+    }
+
+    .color-wheel-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 248px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .color-wheel-popover.open { display: flex; }
+    .color-wheel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .color-wheel-header strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .color-wheel-clear {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .color-wheel-clear:hover { color: var(--text); border-color: #3a3a44; }
+    .color-wheel-canvas-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    #color-wheel-canvas {
+      border-radius: 999px;
+      cursor: crosshair;
+      border: 1px solid var(--border);
+      touch-action: none;
+    }
+    .color-wheel-neutrals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .neutral-swatch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 6px;
+      font-size: 11px;
+      color: var(--muted);
+      background: #16161b;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .neutral-swatch:hover { color: var(--text); border-color: #3a3a44; }
+    .neutral-swatch.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .neutral-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+    .color-wheel-status {
+      font-size: 11px;
+      color: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
     .search-wrap {
       position: relative;
       display: inline-flex;
@@ -554,6 +718,29 @@
       <div id="total" class="total"></div>
     </div>
     <div class="controls">
+      <div class="color-wheel-wrap">
+        <button id="color-wheel-btn" class="color-wheel-btn" type="button" aria-label="Filter by colour" aria-expanded="false" aria-controls="color-wheel-popover" title="Filter by colour"></button>
+        <button id="color-quick-reset" class="color-quick-reset" type="button" title="Reset colour filter" aria-label="Reset colour filter">Reset</button>
+        <div id="color-wheel-popover" class="color-wheel-popover" role="dialog" aria-label="Colour wheel filter">
+          <div class="color-wheel-header">
+            <span>Colour: <strong id="color-wheel-label">Any</strong></span>
+            <button id="color-wheel-clear" class="color-wheel-clear" type="button">Reset</button>
+          </div>
+          <div class="color-wheel-canvas-wrap">
+            <canvas id="color-wheel-canvas" width="184" height="184"></canvas>
+          </div>
+          <div class="color-wheel-neutrals">
+            <button class="neutral-swatch" type="button" data-color="white"><span class="neutral-dot" style="background:#f4f4f5"></span>White</button>
+            <button class="neutral-swatch" type="button" data-color="grey"><span class="neutral-dot" style="background:#71717a"></span>Grey</button>
+            <button class="neutral-swatch" type="button" data-color="black"><span class="neutral-dot" style="background:#18181b"></span>Black</button>
+            <button class="neutral-swatch" type="button" data-color="tan"><span class="neutral-dot" style="background:#c2a679"></span>Tan</button>
+          </div>
+          <div class="color-wheel-status">
+            <span id="color-wheel-count">Click wheel to filter</span>
+            <span id="color-wheel-hex"></span>
+          </div>
+        </div>
+      </div>
       <div class="search-wrap">
         <input id="search" type="search" placeholder="Search model, colourway, SKU" autocomplete="off" />
         <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" title="Clear search">&times;</button>
@@ -690,6 +877,213 @@
     let favorites = new Set(FALLBACK_FAVORITES);
     let activeChip = "all";
     let currentLightboxShoe = null;
+
+
+    const colorWheelBtn = document.getElementById("color-wheel-btn");
+    const colorWheelPopover = document.getElementById("color-wheel-popover");
+    const colorWheelCanvas = document.getElementById("color-wheel-canvas");
+    const colorWheelClear = document.getElementById("color-wheel-clear");
+    const colorQuickReset = document.getElementById("color-quick-reset");
+    const colorWheelLabel = document.getElementById("color-wheel-label");
+    const colorWheelCount = document.getElementById("color-wheel-count");
+    const colorWheelHex = document.getElementById("color-wheel-hex");
+
+    let activeColorFilter = null; // { mode: "hue", hue: number, name: string, hex: string } | { mode: "neutral", key: string, name: string, hex: string }
+
+    const COLOR_BUCKETS = [
+      { name: "Red",    hue: 0,   keywords: ["red", "crimson", "infrared", "varsity", "bred", "radiant", "cherry", "maroon", "burgundy"] },
+      { name: "Orange", hue: 30,  keywords: ["orange", "safety", "starfish", "tangerine", "apricot", "amber", "solar"] },
+      { name: "Yellow", hue: 55,  keywords: ["yellow", "volt", "citron", "gold", "pollen", "lemon", "lemonade", "canary", "ochre"] },
+      { name: "Green",  hue: 135, keywords: ["green", "cactus", "pear", "gorge", "mint", "olive", "pine", "lime", "chlorine"] },
+      { name: "Cyan",   hue: 185, keywords: ["teal", "turquoise", "cyan", "aqua", "neo teal", "dusty cactus"] },
+      { name: "Blue",   hue: 220, keywords: ["blue", "royal", "cobalt", "navy", "obsidian", "ultramarine", "fury", "powder", "psychic", "gale", "ice"] },
+      { name: "Purple", hue: 275, keywords: ["purple", "violet", "plum", "lavender", "grape", "iris", "lilac", "orchid", "court purple"] },
+      { name: "Pink",   hue: 330, keywords: ["pink", "rose", "fuchsia", "peony", "coral", "salmon", "berry", "magenta", "rust"] }
+    ];
+
+    const NEUTRAL_BUCKETS = {
+      white: { name: "White", keywords: ["white", "sail", "phantom", "alabaster", "ivory", "chalk", "cream", "cloud", "summit"], hex: "#f4f4f5" },
+      grey:  { name: "Grey",  keywords: ["grey", "gray", "platinum", "cement", "smoke", "iron", "graphite", "ash", "slate", "fog", "neutral", "silver"], hex: "#71717a" },
+      black: { name: "Black", keywords: ["black", "anthracite", "charcoal", "onyx", "noir", "ink"], hex: "#18181b" },
+      tan:   { name: "Tan",   keywords: ["tan", "khaki", "linen", "flax", "wheat", "sand", "beige", "oat", "string", "straw", "gum", "mocha", "brown", "chocolate", "espresso", "cocoa", "baroque", "chestnut", "bark"], hex: "#c2a679" }
+    };
+
+    function hueToBucket(hue) {
+      let best = COLOR_BUCKETS[0];
+      let bestDist = 999;
+      for (const b of COLOR_BUCKETS) {
+        const d = Math.min(Math.abs(hue - b.hue), 360 - Math.abs(hue - b.hue));
+        if (d < bestDist) {
+          bestDist = d;
+          best = b;
+        }
+      }
+      return best;
+    }
+
+    function drawColorWheel() {
+      if (!colorWheelCanvas) return;
+      const ctx = colorWheelCanvas.getContext("2d");
+      const w = colorWheelCanvas.width;
+      const h = colorWheelCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(cx, cy) - 2;
+
+      ctx.clearRect(0, 0, w, h);
+      for (let angle = 0; angle < 360; angle += 1) {
+        const startRad = ((angle - 1) * Math.PI) / 180;
+        const endRad = ((angle + 1) * Math.PI) / 180;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startRad, endRad);
+        ctx.closePath();
+        ctx.fillStyle = `hsl(${angle}, 86%, 54%)`;
+        ctx.fill();
+      }
+
+      const grad = ctx.createRadialGradient(cx, cy, radius * 0.14, cx, cy, radius);
+      grad.addColorStop(0, "rgba(24, 24, 27, 0.92)");
+      grad.addColorStop(0.36, "rgba(24, 24, 27, 0.12)");
+      grad.addColorStop(1, "rgba(24, 24, 27, 0)");
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      if (activeColorFilter && activeColorFilter.mode === "hue") {
+        const rad = (activeColorFilter.hue * Math.PI) / 180;
+        const rMarker = radius * 0.72;
+        const mx = cx + Math.cos(rad) * rMarker;
+        const my = cy + Math.sin(rad) * rMarker;
+        ctx.beginPath();
+        ctx.arc(mx, my, 7, 0, Math.PI * 2);
+        ctx.fillStyle = activeColorFilter.hex;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      }
+    }
+
+    function syncColorWheelUI(matchCount = null) {
+      const swatches = colorWheelPopover ? [...colorWheelPopover.querySelectorAll(".neutral-swatch")] : [];
+      if (!activeColorFilter) {
+        colorWheelBtn.classList.remove("active");
+        colorWheelBtn.style.boxShadow = "";
+        colorWheelLabel.textContent = "Any";
+        colorWheelHex.textContent = "";
+        colorQuickReset.classList.remove("visible");
+        swatches.forEach((s) => s.classList.remove("active"));
+      } else if (activeColorFilter.mode === "neutral") {
+        colorWheelBtn.classList.add("active");
+        colorWheelBtn.style.boxShadow = `0 0 0 1.5px ${activeColorFilter.hex}`;
+        colorWheelLabel.textContent = activeColorFilter.name;
+        colorWheelHex.textContent = activeColorFilter.hex;
+        colorQuickReset.classList.add("visible");
+        swatches.forEach((s) => s.classList.toggle("active", s.dataset.color === activeColorFilter.key));
+      } else {
+        colorWheelBtn.classList.add("active");
+        colorWheelBtn.style.boxShadow = `0 0 0 1.5px ${activeColorFilter.hex}`;
+        colorWheelLabel.textContent = activeColorFilter.name;
+        colorWheelHex.textContent = `${Math.round(activeColorFilter.hue)}°`;
+        colorQuickReset.classList.add("visible");
+        swatches.forEach((s) => s.classList.remove("active"));
+      }
+      if (matchCount !== null) {
+        colorWheelCount.textContent = `${matchCount} matching ${matchCount === 1 ? "pair" : "pairs"}`;
+      } else {
+        colorWheelCount.textContent = "Click wheel to filter";
+      }
+      drawColorWheel();
+    }
+
+    function matchesColorFilter(shoe) {
+      if (!activeColorFilter) return true;
+      const text = [shoe.colorway, shoe.name, shoe.nickname].filter(Boolean).join(" ").toLowerCase();
+      if (activeColorFilter.mode === "neutral") {
+        const bucket = NEUTRAL_BUCKETS[activeColorFilter.key];
+        return bucket ? bucket.keywords.some((kw) => text.includes(kw)) : true;
+      }
+      const bucket = COLOR_BUCKETS.find((b) => b.name === activeColorFilter.name);
+      if (!bucket) return true;
+      return bucket.keywords.some((kw) => text.includes(kw));
+    }
+
+    function pickWheelColor(e) {
+      const rect = colorWheelCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * colorWheelCanvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * colorWheelCanvas.height;
+      const cx = colorWheelCanvas.width / 2;
+      const cy = colorWheelCanvas.height / 2;
+      const dx = x - cx;
+      const dy = y - cy;
+      const dist = Math.hypot(dx, dy);
+      const radius = Math.min(cx, cy) - 2;
+      if (dist > radius) return;
+      if (dist < radius * 0.2) {
+        activeColorFilter = null;
+        syncColorWheelUI();
+        render();
+        return;
+      }
+      let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      if (deg < 0) deg += 360;
+      const bucket = hueToBucket(deg);
+      activeColorFilter = {
+        mode: "hue",
+        hue: deg,
+        name: bucket.name,
+        hex: `hsl(${Math.round(deg)}, 86%, 54%)`
+      };
+      syncColorWheelUI();
+      render();
+    }
+
+    colorWheelBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = colorWheelPopover.classList.toggle("open");
+      colorWheelBtn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) drawColorWheel();
+    });
+
+    colorWheelCanvas.addEventListener("click", pickWheelColor);
+
+    colorWheelClear.addEventListener("click", () => {
+      activeColorFilter = null;
+      syncColorWheelUI();
+      render();
+    });
+
+    colorQuickReset.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeColorFilter = null;
+      syncColorWheelUI();
+      render();
+    });
+
+    colorWheelPopover.querySelectorAll(".neutral-swatch").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.color;
+        const bucket = NEUTRAL_BUCKETS[key];
+        if (!bucket) return;
+        if (activeColorFilter && activeColorFilter.mode === "neutral" && activeColorFilter.key === key) {
+          activeColorFilter = null;
+        } else {
+          activeColorFilter = { mode: "neutral", key, name: bucket.name, hex: bucket.hex };
+        }
+        syncColorWheelUI();
+        render();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!colorWheelPopover.classList.contains("open")) return;
+      if (!e.target.closest(".color-wheel-wrap")) {
+        colorWheelPopover.classList.remove("open");
+        colorWheelBtn.setAttribute("aria-expanded", "false");
+      }
+    });
 
     function parseFavoritesText(text) {
       const trimmed = String(text || "").trim();
@@ -900,6 +1294,9 @@
       if (brandSelect.value && brandSelect.value !== "all") params.set("brand", brandSelect.value);
       if (sortSelect.value && sortSelect.value !== "val-desc") params.set("sort", sortSelect.value);
       if (activeChip && activeChip !== "all") params.set("chip", activeChip);
+      if (activeColorFilter) {
+        params.set("color", activeColorFilter.mode === "neutral" ? activeColorFilter.key : activeColorFilter.name.toLowerCase());
+      }
       const next = params.toString();
       const newUrl = next ? `${location.pathname}?${next}` : location.pathname;
       history.replaceState(null, "", newUrl);
@@ -917,6 +1314,16 @@
       }
       if (sortParam && [...sortSelect.options].some((o) => o.value === sortParam)) {
         sortSelect.value = sortParam;
+      }
+      const colorParam = params.get("color");
+      if (colorParam) {
+        const lower = colorParam.toLowerCase();
+        if (NEUTRAL_BUCKETS[lower]) {
+          activeColorFilter = { mode: "neutral", key: lower, name: NEUTRAL_BUCKETS[lower].name, hex: NEUTRAL_BUCKETS[lower].hex };
+        } else {
+          const b = COLOR_BUCKETS.find((c) => c.name.toLowerCase() === lower);
+          if (b) activeColorFilter = { mode: "hue", hue: b.hue, name: b.name, hex: `hsl(${b.hue}, 86%, 54%)` };
+        }
       }
       if (chipParam) {
         const chipEl = chipBar.querySelector(`[data-filter="${chipParam}"]`);
@@ -1089,7 +1496,7 @@
 
       let filtered = SHOES.filter((shoe) => {
         const matchesBrand = selectedBrand === "all" || shoe.brand === selectedBrand;
-        if (!matchesBrand || !matchesChip(shoe)) return false;
+        if (!matchesBrand || !matchesChip(shoe) || !matchesColorFilter(shoe)) return false;
         if (!q) return true;
         const haystack = [shoe.brand, shoe.sku, shoe.name, shoe.nickname, shoe.colorway, shoe.size, shoe.releaseDate]
           .filter(Boolean)
@@ -1129,6 +1536,7 @@
       }
 
       currentFiltered = filtered;
+      syncColorWheelUI(filtered.length);
       renderStats(filtered);
       const sumCad = filtered.reduce((acc, s) => acc + (s.marketValueCad ?? 0), 0);
       count.textContent = `${filtered.length} of ${SHOES.length} pairs`;
